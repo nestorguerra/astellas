@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BladderDx Pro | Guía Clínica NCCN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0F4C5C;
+            --primary-light: #1A6B7C;
+            --accent: #E36414;
+            --accent-light: #FB8B24;
+            --success: #2D6A4F;
+            --warning: #E9C46A;
+            --danger: #9B2226;
+            --bg-primary: #F8F9FA;
+            --bg-card: #FFFFFF;
+            --bg-dark: #0A1628;
+            --text-primary: #1A1A2E;
+            --text-secondary: #4A5568;
+            --text-muted: #718096;
+            --border: #E2E8F0;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            padding: 20px 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-icon svg {
+            width: 26px;
+            height: 26px;
+            fill: white;
+        }
+
+        .logo-text {
+            color: white;
+        }
+
+        .logo-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            opacity: 0.85;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            color: white;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            margin-top: 12px;
+        }
+
+        .header-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #4ADE80;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 16px;
+            padding-bottom: 100px;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding: 4px 0;
+            scrollbar-width: none;
+        }
+
+        .nav-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-tab {
+            flex-shrink: 0;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 2px solid var(--border);
+            background: white;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .nav-tab.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .card-icon.primary {
+            background: rgba(15, 76, 92, 0.1);
+            color: var(--primary);
+        }
+
+        .card-icon.accent {
+            background: rgba(227, 100, 20, 0.1);
+            color: var(--accent);
+        }
+
+        .card-icon.success {
+            background: rgba(45, 106, 79, 0.1);
+            color: var(--success);
+        }
+
+        .card-icon.danger {
+            background: rgba(155, 34, 38, 0.1);
+            color: var(--danger);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .card-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .form-hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-family: inherit;
+            background: white;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%234A5568' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 20px;
+            padding-right: 44px;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.1);
+        }
+
+        /* Checkbox Group */
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--bg-primary);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .checkbox-item:hover {
+            background: rgba(15, 76, 92, 0.05);
+        }
+
+        .checkbox-item.checked {
+            background: rgba(15, 76, 92, 0.08);
+            border-color: var(--primary);
+        }
+
+        .checkbox-box {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .checkbox-item.checked .checkbox-box {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .checkbox-box svg {
+            width: 14px;
+            height: 14px;
+            stroke: white;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .checkbox-item.checked .checkbox-box svg {
+            opacity: 1;
+        }
+
+        .checkbox-label {
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 16px 24px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Results */
+        .result-card {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #162447 100%);
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(227, 100, 20, 0.2) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .result-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .result-badge.low {
+            background: rgba(45, 106, 79, 0.3);
+            color: #4ADE80;
+        }
+
+        .result-badge.intermediate {
+            background: rgba(233, 196, 106, 0.3);
+            color: #FBBF24;
+        }
+
+        .result-badge.high {
+            background: rgba(155, 34, 38, 0.3);
+            color: #F87171;
+        }
+
+        .result-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .result-stage {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .result-section {
+            background: rgba(255,255,255,0.08);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .result-section-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.6;
+            margin-bottom: 8px;
+        }
+
+        .result-section-content {
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .result-list {
+            list-style: none;
+            margin-top: 8px;
+        }
+
+        .result-list li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .result-list li:last-child {
+            border-bottom: none;
+        }
+
+        .result-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-light);
+        }
+
+        /* Info Boxes */
+        .info-box {
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            margin: 16px 0;
+            display: flex;
+            gap: 12px;
+        }
+
+        .info-box.warning {
+            background: rgba(233, 196, 106, 0.15);
+            border-left: 4px solid var(--warning);
+        }
+
+        .info-box.info {
+            background: rgba(15, 76, 92, 0.08);
+            border-left: 4px solid var(--primary);
+        }
+
+        .info-box svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .info-box.warning svg {
+            color: #D97706;
+        }
+
+        .info-box.info svg {
+            color: var(--primary);
+        }
+
+        .info-box-content {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .info-box-content strong {
+            color: var(--text-primary);
+        }
+
+        /* Algorithm Flow */
+        .flow-container {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .flow-step {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .flow-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 36px;
+            bottom: -8px;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .flow-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .flow-content {
+            flex: 1;
+            padding-top: 4px;
+        }
+
+        .flow-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .flow-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Reference Table */
+        .table-container {
+            overflow-x: auto;
+            margin: 16px 0;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--bg-primary);
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        td {
+            color: var(--text-secondary);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(15, 76, 92, 0.03);
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid var(--border);
+            padding: 8px 16px;
+            padding-bottom: max(8px, env(safe-area-inset-bottom));
+            display: flex;
+            justify-content: space-around;
+            z-index: 100;
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .bottom-nav-item:hover, .bottom-nav-item.active {
+            color: var(--primary);
+            background: rgba(15, 76, 92, 0.08);
+        }
+
+        .bottom-nav-item svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .bottom-nav-item span {
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        .slide-up {
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Utilities */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-16 {
+            margin-top: 16px;
+        }
+
+        .mb-16 {
+            margin-bottom: 16px;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .container {
+                padding: 24px;
+            }
+
+            .card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>BladderDx Pro</h1>
+                    <span>Soporte de Decisión Clínica</span>
+                </div>
+            </div>
+            <div class="header-badge">
+                NCCN Guidelines v1.2024
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-section="evaluacion">Evaluación</button>
+            <button class="nav-tab" data-section="estratificacion">Estratificación</button>
+            <button class="nav-tab" data-section="tratamiento">Tratamiento</button>
+            <button class="nav-tab" data-section="referencia">Referencia</button>
+        </nav>
+
+        <!-- Section: Evaluación -->
+        <section id="evaluacion" class="section active">
+            <div class="card slide-up">
+                <div class="card-header">
+                    <div class="card-icon primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="card-title">Evaluación Inicial</div>
+                        <div class="card-subtitle">Datos clínicos del paciente</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Estadio T (Profundidad de invasión)</label>
+                    <select id="t-stage">
+                        <option value="">Seleccionar estadio T...</option>
+                        <option value="ta">Ta - Carcinoma papilar no invasivo</option>
+                        <option value="tis">Tis - Carcinoma in situ</option>
+                        <option value="t1">T1 - Invasión de lámina propia</option>
+                        <option value="t2">T2 - Invasión de músculo</option>
+                        <option value="t3">T3 - Invasión de grasa perivesical</option>
+                        <option value="t4a">T4a - Invasión próstata/útero/vagina</option>
+                        <option value="t4b">T4b - Invasión pared pélvica/abdominal</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Estadio N (Ganglios linfáticos)</label>
+                    <select id="n-stage">
+                        <option value="">Seleccionar estadio N...</option>
+                        <option value="n0">N0 - Sin metástasis ganglionar</option>
+                        <option value="n1">N1 - Metástasis en un ganglio ≤2cm</option>
+                        <option value="n2">N2 - Metástasis en ganglio(s) >2cm y ≤5cm</option>
+                        <option value="n3">N3 - Metástasis en ganglio(s) >5cm</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Estadio M (Metástasis)</label>
+                    <select id="m-stage">
+                        <option value="">Seleccionar estadio M...</option>
+                        <option value="m0">M0 - Sin metástasis a distancia</option>
+                        <option value="m1a">M1a - Metástasis en ganglios no regionales</option>
+                        <option value="m1b">M1b - Metástasis a distancia</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Grado histológico</label>
+                    <select id="grade">
+                        <option value="">Seleccionar grado...</option>
+                        <option value="punlmp">PUNLMP - Neoplasia papilar de bajo potencial maligno</option>
+                        <option value="low">Bajo grado</option>
+                        <option value="high">Alto grado</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Tamaño tumoral</label>
+                    <select id="tumor-size">
+                        <option value="">Seleccionar tamaño...</option>
+                        <option value="small">≤3 cm</option>
+                        <option value="large">>3 cm</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Número de tumores</label>
+                    <select id="tumor-number">
+                        <option value="">Seleccionar...</option>
+                        <option value="solitary">Solitario</option>
+                        <option value="multifocal">Multifocal</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary mt-16" onclick="evaluatePatient()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 5l7 7-7 7"/>
+                    </svg>
+                    Evaluar Paciente
+                </button>
+            </div>
+
+            <!-- Results will appear here -->
+            <div id="evaluation-results"></div>
+        </section>
+
+        <!-- Section: Estratificación NMIBC -->
+        <section id="estratificacion" class="section">
+            <div class="card slide-up">
+                <div class="card-header">
+                    <div class="card-icon accent">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 4h18M3 8h18M3 12h12M3 16h18M3 20h18"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="card-title">Estratificación de Riesgo</div>
+                        <div class="card-subtitle">NMIBC - AUA Risk Stratification</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Estadio T del tumor</label>
+                    <select id="risk-t-stage">
+                        <option value="">Seleccionar...</option>
+                        <option value="ta">Ta - Papilar no invasivo</option>
+                        <option value="tis">Tis - Carcinoma in situ</option>
+                        <option value="t1">T1 - Invasión lámina propia</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Grado tumoral</label>
+                    <select id="risk-grade">
+                        <option value="">Seleccionar grado...</option>
+                        <option value="punlmp">PUNLMP</option>
+                        <option value="low">Bajo grado</option>
+                        <option value="high">Alto grado</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Características adicionales</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                            <div class="checkbox-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <path d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <span class="checkbox-label">Tamaño >3 cm</span>
+                        </div>
+                        <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                            <div class="checkbox-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <path d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <span class="checkbox-label">Multifocal</span>
+                        </div>
+                        <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                            <div class="checkbox-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <path d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <span class="checkbox-label">Recurrencia <1 año</span>
+                        </div>
+                        <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                            <div class="checkbox-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <path d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <span class="checkbox-label">BCG unresponsive</span>
+                        </div>
+                        <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                            <div class="checkbox-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <path d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <span class="checkbox-label">Invasión linfovascular (LVI)</span>
+                        </div>
+                        <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                            <div class="checkbox-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <path d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <span class="checkbox-label">Invasión uretra prostática</span>
+                        </div>
+                        <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                            <div class="checkbox-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <path d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <span class="checkbox-label">Histología variante</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary mt-16" onclick="calculateRisk()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 5l7 7-7 7"/>
+                    </svg>
+                    Calcular Riesgo
+                </button>
+            </div>
+
+            <!-- Risk Results -->
+            <div id="risk-results"></div>
+        </section>
+
+        <!-- Section: Tratamiento -->
+        <section id="tratamiento" class="section">
+            <div class="card slide-up">
+                <div class="card-header">
+                    <div class="card-icon success">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19.5 12c0 4.14-3.36 7.5-7.5 7.5S4.5 16.14 4.5 12 7.86 4.5 12 4.5c1.85 0 3.55.67 4.86 1.78"/>
+                            <path d="M12 8v4l3 3"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="card-title">Elegibilidad Cisplatino</div>
+                        <div class="card-subtitle">Criterios de evaluación</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Tasa de Filtración Glomerular (GFR)</label>
+                    <input type="number" id="gfr-value" placeholder="Ej: 60 ml/min/1.73m²" min="0" max="200">
+                    <p class="form-hint">Se requiere GFR ≥60 ml/min para cisplatino</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">ECOG Performance Status</label>
+                    <select id="ecog-status">
+                        <option value="">Seleccionar ECOG...</option>
+                        <option value="0">0 - Totalmente activo</option>
+                        <option value="1">1 - Restricción actividad extenuante</option>
+                        <option value="2">2 - Ambulatorio >50% del tiempo</option>
+                        <option value="3">3 - Confinado cama/sillón >50%</option>
+                        <option value="4">4 - Completamente incapacitado</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Contraindicaciones adicionales</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                            <div class="checkbox-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <path d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <span class="checkbox-label">Pérdida auditiva grado ≥2</span>
+                        </div>
+                        <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                            <div class="checkbox-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <path d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <span class="checkbox-label">Neuropatía periférica grado ≥2</span>
+                        </div>
+                        <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                            <div class="checkbox-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <path d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <span class="checkbox-label">Insuficiencia cardíaca NYHA III</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary mt-16" onclick="checkCisplatinEligibility()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 5l7 7-7 7"/>
+                    </svg>
+                    Evaluar Elegibilidad
+                </button>
+            </div>
+
+            <!-- Cisplatin Results -->
+            <div id="cisplatin-results"></div>
+
+            <!-- Treatment Algorithm Card -->
+            <div class="card mt-16">
+                <div class="card-header">
+                    <div class="card-icon primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 19V6l12-3v13M9 19c0 1.1-1.79 2-4 2s-4-.9-4-2 1.79-2 4-2 4 .9 4 2zm12-3c0 1.1-1.79 2-4 2s-4-.9-4-2 1.79-2 4-2 4 .9 4 2zM9 10l12-3"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="card-title">Algoritmo MIBC</div>
+                        <div class="card-subtitle">Cáncer músculo-invasivo (T2+)</div>
+                    </div>
+                </div>
+
+                <div class="flow-container">
+                    <div class="flow-step">
+                        <div class="flow-number">1</div>
+                        <div class="flow-content">
+                            <div class="flow-title">Evaluación Inicial</div>
+                            <div class="flow-desc">H&P, CBC, química, imagen tórax/abdomen/pelvis, estimar GFR</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-number">2</div>
+                        <div class="flow-content">
+                            <div class="flow-title">Estadificación</div>
+                            <div class="flow-desc">TURBT + EUA, biopsia si necesario, considerar PET/CT</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-number">3</div>
+                        <div class="flow-content">
+                            <div class="flow-title">Neoadyuvancia</div>
+                            <div class="flow-desc">Si elegible: QT basada en cisplatino (GC x4 ciclos)</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-number">4</div>
+                        <div class="flow-content">
+                            <div class="flow-title">Tratamiento Definitivo</div>
+                            <div class="flow-desc">Cistectomía radical ± linfadenectomía pélvica O Quimiorradioterapia trimodal</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-number">5</div>
+                        <div class="flow-content">
+                            <div class="flow-title">Adyuvancia</div>
+                            <div class="flow-desc">Considerar nivolumab si ≥ypT2 o ypN+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Referencia -->
+        <section id="referencia" class="section">
+            <div class="card slide-up">
+                <div class="card-header">
+                    <div class="card-icon danger">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="card-title">Estadificación TNM</div>
+                        <div class="card-subtitle">AJCC 8th Edition</div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Estadio</th>
+                                <th>T</th>
+                                <th>N</th>
+                                <th>M</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>0a</strong></td>
+                                <td>Ta</td>
+                                <td>N0</td>
+                                <td>M0</td>
+                            </tr>
+                            <tr>
+                                <td><strong>0is</strong></td>
+                                <td>Tis</td>
+                                <td>N0</td>
+                                <td>M0</td>
+                            </tr>
+                            <tr>
+                                <td><strong>I</strong></td>
+                                <td>T1</td>
+                                <td>N0</td>
+                                <td>M0</td>
+                            </tr>
+                            <tr>
+                                <td><strong>II</strong></td>
+                                <td>T2</td>
+                                <td>N0</td>
+                                <td>M0</td>
+                            </tr>
+                            <tr>
+                                <td><strong>IIIA</strong></td>
+                                <td>T3-T4a, T1-4a</td>
+                                <td>N0, N1</td>
+                                <td>M0</td>
+                            </tr>
+                            <tr>
+                                <td><strong>IIIB</strong></td>
+                                <td>T1-T4a</td>
+                                <td>N2-N3</td>
+                                <td>M0</td>
+                            </tr>
+                            <tr>
+                                <td><strong>IVA</strong></td>
+                                <td>T4b, Any T</td>
+                                <td>Any N</td>
+                                <td>M0-M1a</td>
+                            </tr>
+                            <tr>
+                                <td><strong>IVB</strong></td>
+                                <td>Any T</td>
+                                <td>Any N</td>
+                                <td>M1b</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Systemic Therapy Reference -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="card-title">Terapia Sistémica</div>
+                        <div class="card-subtitle">Regímenes de primera línea</div>
+                    </div>
+                </div>
+
+                <div class="info-box info">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 16v-4M12 8h.01"/>
+                    </svg>
+                    <div class="info-box-content">
+                        <strong>Cisplatino elegible:</strong> Pembrolizumab + Enfortumab vedotin (preferido), GC + Nivolumab, ddMVAC, Gemcitabina/Cisplatino
+                    </div>
+                </div>
+
+                <div class="info-box warning">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                        <line x1="12" y1="9" x2="12" y2="13"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                    <div class="info-box-content">
+                        <strong>Cisplatino inelegible:</strong> Pembrolizumab + Enfortumab vedotin (preferido), Gemcitabina/Carboplatino, Atezolizumab/Pembrolizumab (si PD-L1+)
+                    </div>
+                </div>
+            </div>
+
+            <!-- NMIBC Treatment Reference -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon success">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="card-title">Tratamiento NMIBC</div>
+                        <div class="card-subtitle">Por grupo de riesgo</div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Riesgo</th>
+                                <th>Manejo Inicial</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong style="color: var(--success)">Bajo</strong></td>
+                                <td>Vigilancia ± QT intravesical perioperatoria</td>
+                            </tr>
+                            <tr>
+                                <td><strong style="color: #D97706">Intermedio</strong></td>
+                                <td>BCG o QT intravesical (considerar disponibilidad BCG)</td>
+                            </tr>
+                            <tr>
+                                <td><strong style="color: var(--danger)">Alto</strong></td>
+                                <td>BCG (preferido) o Cistectomía</td>
+                            </tr>
+                            <tr>
+                                <td><strong style="color: var(--danger)">BCG-refractario</strong></td>
+                                <td>Cistectomía, Pembrolizumab, Nadofaragene, QT intravesical</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- BCG Info -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon accent">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="card-title">Terapia Intravesical BCG</div>
+                        <div class="card-subtitle">Principios y dosificación</div>
+                    </div>
+                </div>
+
+                <div class="flow-container">
+                    <div class="flow-step">
+                        <div class="flow-number">1</div>
+                        <div class="flow-content">
+                            <div class="flow-title">Inducción</div>
+                            <div class="flow-desc">6 instilaciones semanales (1 vial/dosis)</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-number">2</div>
+                        <div class="flow-content">
+                            <div class="flow-title">Mantenimiento (SWOG)</div>
+                            <div class="flow-desc">3 instilaciones semanales a los 3, 6, 12, 18, 24, 30, 36 meses</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-number">3</div>
+                        <div class="flow-content">
+                            <div class="flow-title">Escasez de BCG</div>
+                            <div class="flow-desc">Priorizar inducción, considerar 1/3 dosis, alternar con QT intravesical</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="info-box info mt-16">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 16v-4M12 8h.01"/>
+                </svg>
+                <div class="info-box-content">
+                    <strong>Nota:</strong> Esta herramienta es un apoyo a la decisión clínica basada en NCCN Guidelines v1.2024. No sustituye el juicio médico profesional. Cada caso debe individualizarse según las características del paciente.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <div class="bottom-nav-item active" data-section="evaluacion">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                <rect x="9" y="3" width="6" height="4" rx="2"/>
+            </svg>
+            <span>Evaluar</span>
+        </div>
+        <div class="bottom-nav-item" data-section="estratificacion">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 3v18h18"/>
+                <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/>
+            </svg>
+            <span>Riesgo</span>
+        </div>
+        <div class="bottom-nav-item" data-section="tratamiento">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16"/>
+                <path d="M9 21v-8h6v8"/>
+            </svg>
+            <span>Tratar</span>
+        </div>
+        <div class="bottom-nav-item" data-section="referencia">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+            </svg>
+            <span>Guía</span>
+        </div>
+    </nav>
+
+    <script>
+        // Navigation
+        const navTabs = document.querySelectorAll('.nav-tab');
+        const bottomNavItems = document.querySelectorAll('.bottom-nav-item');
+        const sections = document.querySelectorAll('.section');
+
+        function switchSection(sectionId) {
+            sections.forEach(s => s.classList.remove('active'));
+            navTabs.forEach(t => t.classList.remove('active'));
+            bottomNavItems.forEach(i => i.classList.remove('active'));
+
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelector(`.nav-tab[data-section="${sectionId}"]`).classList.add('active');
+            document.querySelector(`.bottom-nav-item[data-section="${sectionId}"]`).classList.add('active');
+        }
+
+        navTabs.forEach(tab => {
+            tab.addEventListener('click', () => switchSection(tab.dataset.section));
+        });
+
+        bottomNavItems.forEach(item => {
+            item.addEventListener('click', () => switchSection(item.dataset.section));
+        });
+
+        // Checkbox toggle
+        function toggleCheckbox(element) {
+            element.classList.toggle('checked');
+        }
+
+        // Get checked items from a checkbox group
+        function getCheckedItems(container) {
+            const items = container.querySelectorAll('.checkbox-item.checked');
+            return Array.from(items).map(item => item.querySelector('.checkbox-label').textContent);
+        }
+
+        // Evaluate Patient
+        function evaluatePatient() {
+            const tStage = document.getElementById('t-stage').value;
+            const nStage = document.getElementById('n-stage').value;
+            const mStage = document.getElementById('m-stage').value;
+            const grade = document.getElementById('grade').value;
+            const tumorSize = document.getElementById('tumor-size').value;
+            const tumorNumber = document.getElementById('tumor-number').value;
+
+            if (!tStage || !nStage || !mStage || !grade) {
+                alert('Por favor complete todos los campos requeridos');
+                return;
+            }
+
+            let stage = '';
+            let stageGroup = '';
+            let classification = '';
+            let recommendations = [];
+
+            // Determine stage
+            if (mStage === 'm1b') {
+                stage = 'IVB';
+                stageGroup = 'Metastásico';
+                classification = 'high';
+                recommendations = [
+                    'Terapia sistémica (Pembrolizumab + Enfortumab vedotin si elegible)',
+                    'Evaluar elegibilidad cisplatino',
+                    'Considerar testing molecular (FGFR)',
+                    'RT paliativa según necesidad',
+                    'Ensayos clínicos'
+                ];
+            } else if (mStage === 'm1a' || tStage === 't4b') {
+                stage = 'IVA';
+                stageGroup = 'Localmente avanzado/Metastásico';
+                classification = 'high';
+                recommendations = [
+                    'Terapia sistémica de primera línea',
+                    'Evaluar elegibilidad cisplatino',
+                    'Si respuesta: considerar consolidación local',
+                    'Quimiorradioterapia si no RT previa',
+                    'Testing molecular para terapias dirigidas'
+                ];
+            } else if (nStage === 'n2' || nStage === 'n3') {
+                stage = 'IIIB';
+                stageGroup = 'Ganglios regionales voluminosos';
+                classification = 'high';
+                recommendations = [
+                    'QT neoadyuvante seguida de cistectomía radical',
+                    'Alternativa: Quimiorradioterapia concurrente',
+                    'Re-estadificación tras 2-3 ciclos',
+                    'Considerar consolidación según respuesta'
+                ];
+            } else if (tStage === 't3' || tStage === 't4a' || nStage === 'n1') {
+                stage = 'IIIA';
+                stageGroup = 'Localmente avanzado';
+                classification = 'high';
+                recommendations = [
+                    'QT neoadyuvante basada en cisplatino (categoría 1)',
+                    'Seguida de cistectomía radical + linfadenectomía',
+                    'Alternativa: Preservación vesical con quimiorradioterapia',
+                    'Considerar nivolumab adyuvante si ≥ypT2 o ypN+'
+                ];
+            } else if (tStage === 't2') {
+                stage = 'II';
+                stageGroup = 'Músculo-invasivo';
+                classification = 'intermediate';
+                recommendations = [
+                    'QT neoadyuvante basada en cisplatino (categoría 1, preferido)',
+                    'Seguida de cistectomía radical',
+                    'Alternativa: Preservación vesical trimodal',
+                    'Si no candidato a cisplatino: cistectomía sola',
+                    'Re-estadificación 2-3 meses post-tratamiento'
+                ];
+            } else if (tStage === 't1') {
+                stage = 'I';
+                stageGroup = 'NMIBC - T1';
+                classification = grade === 'high' ? 'high' : 'intermediate';
+                recommendations = [
+                    'Re-TURBT si no hay músculo en muestra o alto grado',
+                    'BCG intravesical (preferido para alto grado)',
+                    'Cistectomía para características muy alto riesgo',
+                    'Seguimiento estrecho con cistoscopia'
+                ];
+            } else if (tStage === 'tis') {
+                stage = '0is';
+                stageGroup = 'NMIBC - CIS';
+                classification = 'high';
+                recommendations = [
+                    'BCG intravesical inducción + mantenimiento',
+                    'Re-TURBT y biopsias mapping',
+                    'Cistectomía si BCG-refractario',
+                    'Alternativas: Pembrolizumab, Nadofaragene'
+                ];
+            } else if (tStage === 'ta') {
+                stage = '0a';
+                stageGroup = 'NMIBC - Ta';
+                if (grade === 'low' && tumorSize === 'small' && tumorNumber === 'solitary') {
+                    classification = 'low';
+                    recommendations = [
+                        'QT intravesical perioperatoria (Gemcitabina preferida)',
+                        'Vigilancia',
+                        'Cistoscopia cada 3-12 meses según riesgo'
+                    ];
+                } else {
+                    classification = grade === 'high' ? 'intermediate' : 'low';
+                    recommendations = [
+                        'QT intravesical perioperatoria',
+                        'BCG o QT intravesical según disponibilidad',
+                        'Re-TURBT si alto grado sin músculo',
+                        'Seguimiento con cistoscopia regular'
+                    ];
+                }
+            }
+
+            const resultsHTML = `
+                <div class="result-card fade-in">
+                    <div class="result-header">
+                        <span class="result-badge ${classification}">${classification === 'low' ? 'Bajo Riesgo' : classification === 'intermediate' ? 'Riesgo Intermedio' : 'Alto Riesgo'}</span>
+                    </div>
+                    <h2 class="result-title">Estadio ${stage}</h2>
+                    <p class="result-stage">${stageGroup} | ${grade === 'high' ? 'Alto grado' : grade === 'low' ? 'Bajo grado' : 'PUNLMP'}</p>
+                    
+                    <div class="result-section">
+                        <div class="result-section-title">Estadificación TNM</div>
+                        <div class="result-section-content">
+                            T: ${tStage.toUpperCase()} | N: ${nStage.toUpperCase()} | M: ${mStage.toUpperCase()}
+                        </div>
+                    </div>
+                    
+                    <div class="result-section">
+                        <div class="result-section-title">Recomendaciones NCCN</div>
+                        <ul class="result-list">
+                            ${recommendations.map(r => `<li>${r}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('evaluation-results').innerHTML = resultsHTML;
+        }
+
+        // Calculate NMIBC Risk
+        function calculateRisk() {
+            const tStage = document.getElementById('risk-t-stage').value;
+            const grade = document.getElementById('risk-grade').value;
+            const checkboxGroup = document.querySelector('#estratificacion .checkbox-group');
+            const features = getCheckedItems(checkboxGroup);
+
+            if (!tStage || !grade) {
+                alert('Por favor seleccione estadio T y grado');
+                return;
+            }
+
+            let riskLevel = '';
+            let riskClass = '';
+            let management = [];
+            let veryHighRisk = false;
+
+            // Check for very high risk features
+            const veryHighFeatures = ['BCG unresponsive', 'Invasión linfovascular (LVI)', 'Invasión uretra prostática', 'Histología variante'];
+            veryHighRisk = features.some(f => veryHighFeatures.includes(f));
+
+            // Determine risk level
+            if (grade === 'punlmp' || (grade === 'low' && tStage === 'ta' && !features.includes('Tamaño >3 cm') && !features.includes('Multifocal'))) {
+                riskLevel = 'Bajo';
+                riskClass = 'low';
+                management = [
+                    'Considerar QT intravesical perioperatoria (Gemcitabina)',
+                    'Vigilancia',
+                    'Cistoscopia a los 3 meses, luego cada 6-12 meses'
+                ];
+            } else if (grade === 'low' && (tStage === 't1' || features.includes('Tamaño >3 cm') || features.includes('Multifocal') || features.includes('Recurrencia <1 año'))) {
+                riskLevel = 'Intermedio';
+                riskClass = 'intermediate';
+                management = [
+                    'BCG intravesical (preferido) o QT intravesical',
+                    'Considerar disponibilidad de BCG',
+                    'Mantenimiento BCG si disponible',
+                    'Cistoscopia cada 3-6 meses'
+                ];
+            } else if (grade === 'high' && tStage === 'ta' && !features.includes('Tamaño >3 cm') && !features.includes('Multifocal')) {
+                riskLevel = 'Intermedio';
+                riskClass = 'intermediate';
+                management = [
+                    'BCG intravesical (preferido)',
+                    'Re-TURBT especialmente si no hay músculo',
+                    'Mantenimiento BCG',
+                    'Cistoscopia cada 3 meses primer año'
+                ];
+            } else {
+                riskLevel = veryHighRisk ? 'Muy Alto' : 'Alto';
+                riskClass = 'high';
+                
+                if (features.includes('BCG unresponsive')) {
+                    management = [
+                        'Cistectomía radical (preferido)',
+                        'Pembrolizumab (si CIS con/sin papilar)',
+                        'Nadofaragene firadenovec-vncg',
+                        'QT intravesical alternativa',
+                        'Ensayo clínico'
+                    ];
+                } else if (veryHighRisk) {
+                    management = [
+                        'Cistectomía radical (fuertemente recomendada)',
+                        'BCG inducción + mantenimiento si no cistectomía',
+                        'Considerar quimiorradioterapia si no candidato a cirugía',
+                        'Seguimiento muy estrecho'
+                    ];
+                } else {
+                    management = [
+                        'BCG inducción + mantenimiento (categoría 1)',
+                        'Re-TURBT antes de BCG si T1 o alto grado Ta',
+                        'Cistectomía precoz si muy alto riesgo',
+                        'Cistoscopia cada 3 meses'
+                    ];
+                }
+            }
+
+            const resultsHTML = `
+                <div class="result-card fade-in">
+                    <div class="result-header">
+                        <span class="result-badge ${riskClass}">${riskLevel} Riesgo</span>
+                    </div>
+                    <h2 class="result-title">NMIBC ${grade === 'high' ? 'Alto Grado' : grade === 'low' ? 'Bajo Grado' : 'PUNLMP'}</h2>
+                    <p class="result-stage">${tStage.toUpperCase()} | ${features.length > 0 ? features.join(', ') : 'Sin factores adicionales'}</p>
+                    
+                    <div class="result-section">
+                        <div class="result-section-title">Clasificación AUA</div>
+                        <div class="result-section-content">
+                            Grupo de riesgo: <strong>${riskLevel}</strong>
+                            ${veryHighRisk ? '<br>⚠️ Características de muy alto riesgo presentes' : ''}
+                        </div>
+                    </div>
+                    
+                    <div class="result-section">
+                        <div class="result-section-title">Manejo Recomendado</div>
+                        <ul class="result-list">
+                            ${management.map(m => `<li>${m}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('risk-results').innerHTML = resultsHTML;
+        }
+
+        // Check Cisplatin Eligibility
+        function checkCisplatinEligibility() {
+            const gfr = parseFloat(document.getElementById('gfr-value').value);
+            const ecog = document.getElementById('ecog-status').value;
+            const checkboxGroup = document.querySelector('#tratamiento .checkbox-group');
+            const contraindications = getCheckedItems(checkboxGroup);
+
+            if (!gfr || !ecog) {
+                alert('Por favor ingrese GFR y ECOG');
+                return;
+            }
+
+            let eligible = true;
+            let reasons = [];
+            let alternatives = [];
+
+            if (gfr < 60) {
+                eligible = false;
+                reasons.push(`GFR ${gfr} ml/min < 60 ml/min requerido`);
+            }
+
+            if (parseInt(ecog) >= 2) {
+                eligible = false;
+                reasons.push(`ECOG ${ecog} ≥ 2`);
+            }
+
+            if (contraindications.length > 0) {
+                eligible = false;
+                reasons = reasons.concat(contraindications);
+            }
+
+            if (!eligible) {
+                alternatives = [
+                    'Pembrolizumab + Enfortumab vedotin (preferido)',
+                    'Gemcitabina/Carboplatino',
+                    'Atezolizumab (si PD-L1+ y no elegible para platino)',
+                    'Pembrolizumab monoterapia (si PD-L1+)',
+                    'Considerar cisplatino split-dose si GFR borderline'
+                ];
+            }
+
+            const resultsHTML = `
+                <div class="result-card fade-in">
+                    <div class="result-header">
+                        <span class="result-badge ${eligible ? 'low' : 'high'}">${eligible ? 'ELEGIBLE' : 'NO ELEGIBLE'}</span>
+                    </div>
+                    <h2 class="result-title">Cisplatino ${eligible ? 'Indicado' : 'Contraindicado'}</h2>
+                    <p class="result-stage">GFR: ${gfr} ml/min | ECOG: ${ecog}</p>
+                    
+                    ${!eligible ? `
+                    <div class="result-section">
+                        <div class="result-section-title">Motivos de Inelegibilidad</div>
+                        <ul class="result-list">
+                            ${reasons.map(r => `<li>${r}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="result-section">
+                        <div class="result-section-title">Alternativas Recomendadas</div>
+                        <ul class="result-list">
+                            ${alternatives.map(a => `<li>${a}</li>`).join('')}
+                        </ul>
+                    </div>
+                    ` : `
+                    <div class="result-section">
+                        <div class="result-section-title">Regímenes Disponibles</div>
+                        <ul class="result-list">
+                            <li>Pembrolizumab + Enfortumab vedotin (preferido 1ª línea)</li>
+                            <li>GC + Nivolumab seguido de mantenimiento</li>
+                            <li>Gemcitabina/Cisplatino (GC)</li>
+                            <li>ddMVAC (dosis-densa)</li>
+                        </ul>
+                    </div>
+                    `}
+                </div>
+            `;
+
+            document.getElementById('cisplatin-results').innerHTML = resultsHTML;
+        }
+    </script>
+</body>
+</html>
